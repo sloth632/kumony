@@ -93,10 +93,10 @@ private const val ANILIST_CLIENT_ID = "62093"
 private const val ANILIST_REDIRECT_URI = "kumony://auth"
 private const val ANILIST_GRAPHQL = "https://graphql.anilist.co"
 
-private enum class MediaMode { ANIME, MANGA }
+internal enum class MediaMode { ANIME, MANGA }
 private enum class AppTab { DASHBOARD, LIBRARY, MORE }
 
-private data class MediaItem(
+internal data class MediaItem(
     val id: Int,
     val title: String,
     val cover: String,
@@ -108,9 +108,9 @@ private data class MediaItem(
     val score: Int?
 )
 
-private data class MediaSection(val title: String, val items: List<MediaItem>)
+internal data class MediaSection(val title: String, val items: List<MediaItem>)
 
-class MainViewModel : ViewModel() {
+internal class MainViewModel : ViewModel() {
     var animeSections by mutableStateOf<List<MediaSection>>(emptyList())
         private set
     var mangaSections by mutableStateOf<List<MediaSection>>(emptyList())

@@ -22,20 +22,6 @@ jobs:
         with:
           ref: ${{ github.ref }}
 
-      - name: Fix Kotlin model visibility
-        shell: bash
-        run: |
-          set -euo pipefail
-          source_file="app/src/main/java/com/sloth632/kumony/MainActivity.kt"
-          if grep -q '^class MainViewModel : ViewModel()' "$source_file"; then
-            sed -i 's/^class MainViewModel : ViewModel()/private class MainViewModel : ViewModel()/' "$source_file"
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add "$source_file"
-            git commit -m "Fix Kotlin model visibility [skip ci]"
-            git push --force origin HEAD:agent-build
-          fi
-
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
