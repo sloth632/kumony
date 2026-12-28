@@ -1,33 +1,83 @@
 # Kumony
 
-Kumony is an Android 8+ anime and manga client foundation inspired by the information architecture of Aniyomi-style apps. It uses AniList for lawful metadata and discovery, with an extension contract planned for user-configured sources.
+Kumony is an anime and manga app for discovering shows, movies, and manga in one clean interface.
 
-## Current foundation
+## Features
 
-- Kotlin and Jetpack Compose
-- Material 3 dark UI with selectable accent colors
-- Android 8.0/API 26 minimum
-- Responsive phone/tablet dashboard layout
-- Anime and manga dashboard modes
-- AniList GraphQL discovery and detail fetching
-- Browser-based AniList OAuth launch using client ID `62093`
-- `kumony://auth` deep-link callback
-- Detail screen with title, cover, description, trailer link, and progress controls
-- Numeric-only progress editor with minus/plus controls
-- More screen with Appearance and Extensions entry points
+- Browse anime and manga separately
+- Discover trending and popular titles
+- View covers, banners, descriptions, scores, and release information
+- Watch official trailers when available
+- Track your viewing or reading progress
+- Use the Watch / Continue controls to update progress quickly
+- Save titles to your library
+- Use Kumony on phones and tablets
+- Customize the app's accent color
+- Sign in with AniList to keep your list and progress connected
 
-## Build from GitHub Actions
+## Getting started
 
-The repository includes a manually triggerable workflow. Use **Actions → Build Kumony Android APK → Run workflow** to build and upload a debug APK artifact.
+1. Open Kumony.
+2. Choose **Anime** or **Manga** on the dashboard.
+3. Select a title to open its details.
+4. Sign in with AniList from the **More** tab if you want to sync your library and progress.
+5. Use **Watch / Continue** to update your episode or chapter progress.
 
-## AniList configuration
+## AniList login
 
-The public client ID is safe to ship in the app. Do not commit an AniList client secret. If AniList requires a secret for the authorization-code token exchange, keep it in a secure backend or GitHub Actions secret and never place it in Kotlin source.
+AniList login opens in your browser. After you approve access, the browser returns you to Kumony automatically.
 
-## Mobile GitHub instructions
+Kumony uses AniList to connect your account and synchronize supported list and progress information. You can disconnect your account from the app's account settings.
 
-1. Open `github.com/sloth632/kumony` in your browser.
-2. Tap **Actions**.
-3. Select **Build Kumony Android APK**.
-4. Tap **Run workflow** and choose `main`.
-5. Open the completed run and download the APK from **Artifacts**.
+## Progress tracking
+
+The progress editor supports numeric input only. You can:
+
+- Type an episode or chapter number
+- Use the minus button to decrease progress
+- Use the plus button to increase progress
+- Choose a status such as Watching, Planning, Completed, Paused, or Dropped
+
+Progress cannot be set below zero or above the available episode or chapter count.
+
+## Extensions and sources
+
+Kumony is designed to support separate anime and manga sources. Source availability can vary by region and source maintenance. Only use sources and content that you are legally allowed to access.
+
+## Appearance
+
+Open **More → Appearance** to choose an accent color. Kumony uses a Material 3 interface with responsive layouts, rounded cards, adaptive navigation, and tablet support.
+
+## Compatibility
+
+Kumony supports Android 8.0 and newer.
+
+For the best experience, keep Android System WebView and Google Play services updated on your device.
+
+## Privacy
+
+Kumony does not host anime or manga content. Metadata and account features may connect to AniList or a source selected by the user. Review the privacy policy and terms of any external service before signing in or using it.
+
+## Troubleshooting
+
+### AniList login does not return to the app
+
+- Make sure Kumony is installed normally rather than opened only from an archive.
+- Try the login again from **More**.
+- Make sure your browser is allowed to open links in Kumony.
+
+### Covers or discovery sections are empty
+
+- Check your internet connection.
+- Retry after a few seconds.
+- AniList may be temporarily unavailable or rate-limiting requests.
+
+### A source does not load
+
+- Test another available source.
+- Check the source's settings.
+- The source may be offline or unavailable in your region.
+
+## Project
+
+Kumony is open source and still actively being developed. Features, layouts, and source support may change between releases.
