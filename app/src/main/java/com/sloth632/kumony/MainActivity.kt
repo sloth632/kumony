@@ -110,7 +110,7 @@ private data class MediaItem(
 
 private data class MediaSection(val title: String, val items: List<MediaItem>)
 
-class MainViewModel : ViewModel() {
+private class MainViewModel : ViewModel() {
     var animeSections by mutableStateOf<List<MediaSection>>(emptyList())
         private set
     var mangaSections by mutableStateOf<List<MediaSection>>(emptyList())
