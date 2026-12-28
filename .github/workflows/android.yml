@@ -2,9 +2,16 @@ name: Build Kumony Android APK
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - agent-build
 
 permissions:
   contents: read
+
+env:
+  JAVA_VERSION: '17'
+  GRADLE_VERSION: '8.10.2'
 
 env:
   JAVA_VERSION: '17'
@@ -14,8 +21,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout triggering ref
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
 
       - name: Set up Java
         uses: actions/setup-java@v4
